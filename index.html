@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffd21f">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="דורסים בטור">
 <title>דורסים בטור</title>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -97,6 +105,7 @@ button:focus-visible{outline:3px solid #000;outline-offset:2px}
       <div><kbd>Enter</kbd> עוד סיבוב</div>
     </div>
     <div class="row"><button class="go" id="goBtn">יאללה!</button><button class="go alt" id="lbBtn2">טבלת שיאים</button></div>
+    <button class="inst" id="instBtn" hidden>התקן את המשחק בטלפון</button>
   </div>
 </div>
 
@@ -182,6 +191,42 @@ button:focus-visible{outline:3px solid #000;outline-offset:2px}
     <div class="row"><button class="go" id="lbClose">סגור</button></div>
   </div>
 </div>
+<style>
+.inst{margin-top:14px;background:#1d4ed8;color:#fff;font-size:18px;font-weight:900;min-height:52px;padding:0 24px;box-shadow:0 5px 0 #12318a}
+.inst[hidden]{display:none}
+#instHelp ol{text-align:start;line-height:1.9;font-size:17px;padding-inline-start:1.4em}
+#instHelp .ico{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#eceef3;font-weight:900;vertical-align:middle}
+</style>
+<div class="ov" id="instHelp" hidden>
+  <div class="sheet">
+    <h1>התקנה בטלפון</h1>
+    <ol id="instSteps"></ol>
+    <div class="row"><button class="go" id="instClose">הבנתי</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+  let deferred=null;
+  if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  function show(){const b=$('instBtn');if(b&&!standalone)b.hidden=false}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show()});
+  addEventListener('appinstalled',()=>{deferred=null;const b=$('instBtn');if(b){b.textContent='המשחק הותקן! פתח אותו מהמסך הראשי';b.disabled=true}});
+  addEventListener('DOMContentLoaded',()=>{
+    if(!standalone&&(ios||android))show();
+    $('instBtn').onclick=async()=>{
+      if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;return}
+      const st=$('instSteps');
+      st.innerHTML=ios
+        ?'<li>פתח את המשחק בדפדפן <b>Safari</b>.</li><li>לחץ על כפתור השיתוף <span class="ico">⇧</span> בתחתית המסך.</li><li>גלול ובחר <b>"הוסף למסך הבית"</b> (Add to Home Screen).</li><li>לחץ <b>"הוסף"</b>. האייקון של המשחק יופיע במסך הבית.</li>'
+        :'<li>פתח את המשחק בדפדפן <b>Chrome</b>.</li><li>לחץ על שלוש הנקודות <span class="ico">⋮</span> למעלה.</li><li>בחר <b>"התקן אפליקציה"</b> או <b>"הוסף למסך הבית"</b>.</li><li>אשר. האייקון של המשחק יופיע במסך הבית.</li>';
+      $('instHelp').hidden=false};
+    $('instClose').onclick=()=>{$('instHelp').hidden=true};
+  });
+})();
+</script>
 <script src="config.js"></script>
 <script src="online-firebase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
