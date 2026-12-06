@@ -1,0 +1,25 @@
+{
+  "rules": {
+    "scores": {
+      ".read": true,
+      ".indexOn": ["best"],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['best']) && newData.child('best').isNumber()"
+      }
+    },
+    "names": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isString() && newData.val().length <= 20"
+      }
+    },
+    "presence": {
+      ".read": true,
+      "$tab": {
+        ".write": "auth != null && (newData.val() === null ? data.child('by').val() === auth.uid : newData.child('by').val() === auth.uid)"
+      }
+    }
+  }
+}
