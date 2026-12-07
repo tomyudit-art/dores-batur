@@ -57,6 +57,7 @@ button:focus-visible{outline:3px solid #000;outline-offset:2px}
 </div>
 <div class="side" id="sL">
   <button id="shopBtn">מוסך · G</button>
+  <button id="modeBtn" class="modeB">מצב: דריסה</button>
   <button id="lbBtn" class="lbB">שיאים</button>
   <button id="onBtn" class="onB">אונליין <b id="onCount">·</b></button>
   <div class="chip"><b id="kmh">0</b> קמ״ש</div>
@@ -92,19 +93,53 @@ button:focus-visible{outline:3px solid #000;outline-offset:2px}
 .keys div{background:#f1f3f7;border-radius:12px;padding:10px 12px;font-size:15px}
 .keys kbd{font:900 14px Rubik;background:#14161c;color:#fff;border-radius:6px;padding:2px 7px;margin-inline-end:4px}
 </style>
+<style>
+#launch{z-index:12;background:linear-gradient(160deg,#1a1033,#0b0618 60%,#3a1a10);display:grid;place-items:center;padding:16px}
+#launch[hidden]{display:none}
+.lwrap{width:min(100%,860px);text-align:center;color:#fff}
+.lwrap h1{font-size:clamp(30px,6vw,52px);margin:0 0 6px;font-weight:900}
+.lwrap p{margin:0 0 22px;color:#c9c3dc}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.board{position:relative;display:grid;align-content:end;min-height:250px;border-radius:24px;padding:22px;text-decoration:none;color:#fff;text-align:start;overflow:hidden;border:4px solid rgba(255,255,255,.18);box-shadow:0 10px 0 rgba(0,0,0,.35);cursor:pointer;font:inherit;transition:transform .12s}
+.board:hover,.board:focus-visible{transform:translateY(-4px);border-color:#fff;outline:none}
+.board .num{position:absolute;top:14px;inset-inline-start:18px;font-size:68px;font-weight:900;line-height:1;opacity:.95;-webkit-text-stroke:3px rgba(0,0,0,.35)}
+.board b{font-size:28px;font-weight:900;display:block}.board span{font-size:15px;opacity:.9}
+.b1{background:linear-gradient(180deg,#7ec3f0 0%,#f1c27d 48%,#d99a48 49%,#2c2d2f 75%);}
+.b1 .num{color:#ffd21f}.b1 b,.b1 span{text-shadow:0 2px 6px #000}
+.b2{background:linear-gradient(180deg,#2b0f4a 0%,#7a1f6a 45%,#ff2d95 46%,#140726 80%)}
+.b2 .num{color:#22e4ff}.b2 b{color:#ffd23f;text-shadow:0 2px 6px #000}
+.lnote{margin-top:16px;font-size:13px;color:#a9a3bc}
+.b3{background:linear-gradient(180deg,#6ec6f5 0%,#c8ecff 50%,#4caf50 51%,#8d5a2b 72%)}.b3 .num{color:#ffd21f}.b3 b,.b3 span{text-shadow:0 2px 6px #000}
+.backL{background:none;color:var(--dim);text-decoration:underline;min-height:36px;font-size:14px;margin-top:6px}
+</style>
+<div class="ov" id="launch">
+  <div class="lwrap">
+    <h1>במה משחקים?</h1>
+    <p>לחץ על לוח או על המקש 1, 2 או 3</p>
+    <div class="boards">
+      <button class="board b1" id="pick1"><span class="num">1</span><b>דורסים בטור</b><span>היפרקארים, טור של אנשים, מרוצי מהירות ותחרויות</span></button>
+      <a class="board b2" id="pick2" href="https://claude.ai/artifact/A8XTcc2Z3NRni5kqoXEKvM" target="_blank" rel="noopener"><span class="num">2</span><b>Neon City Chase</b><span>עיר שלמה בסגנון GTA: משימות, משטרה, רכבים, מסוקים, ועכשיו גם ביחד עם חברים</span></a>
+      <a class="board b3" id="pick3" href="nino.html"><span class="num">3</span><b>הרפתקאות נינו</b><span>קופצים, רצים ואוספים מטבעות בעולמות שלא נגמרים</span></a>
+    </div>
+    <div class="lnote">משחק 2 נפתח בחלון חדש.</div>
+  </div>
+</div>
 <div class="ov" id="start">
   <div class="sheet">
     <h1>דורסים בטור</h1>
     <p>אנשים עומדים בטור על הכביש. תאיץ ותדרוס כמה שיותר, כל אחד מאט אותך. דרסת את כולם? עולים שלב: יותר ויותר אנשים, בלי סוף, יותר חזקים, יותר כסף, ונפתחות מכוניות ושדרוגים חדשים. תתחרה בשאר השחקנים בטבלת השיאים!</p>
     <div class="keys">
       <div><kbd>W</kbd><kbd>↑</kbd> גז (רק במסלול ההאצה)</div>
+      <div>במרוץ מהירות: להתחמק מקונוסים, חביות ומחסומים</div>
       <div><kbd>A</kbd><kbd>D</kbd> הגה, להישאר על הטור</div>
       <div><kbd>רווח</kbd> + הגה = דריפט (נותן כסף)</div>
       <div>רמפות צהובות בצדדים: קפיצה = כסף + בוסט מהירות</div>
       <div><kbd>G</kbd> מוסך: מכוניות, שדרוגים וקודים</div>
       <div><kbd>Enter</kbd> עוד סיבוב</div>
     </div>
+    <div class="modes" role="radiogroup" aria-label="מצב משחק"><button id="mRun" role="radio">דריסה<small>דורסים טור של אנשים</small></button><button id="mSpd" role="radio">מרוץ מהירות<small>הכי מהר לקו הסיום</small></button></div>
     <div class="row"><button class="go" id="goBtn">יאללה!</button><button class="go alt" id="lbBtn2">טבלת שיאים</button></div>
+    <button class="backL" id="backL">חזרה לבחירת משחק</button>
     <button class="inst" id="instBtn" hidden>התקן את המשחק בטלפון</button>
   </div>
 </div>
@@ -141,6 +176,8 @@ button:focus-visible{outline:3px solid #000;outline-offset:2px}
   <div class="sheet">
     <div class="shopTop"><h2>מוסך</h2><div class="chip money">$<b id="money2">0</b></div><button class="close" id="closeShop">חזרה לכביש</button></div>
     <div class="code"><input id="codeIn" placeholder="יש לך קוד? כתוב אותו כאן" autocomplete="off" aria-label="קוד"><button id="codeBtn">הפעל קוד</button><span id="codeMsg" role="status"></span></div>
+    <h3 class="sec">חנות פרימיום</h3>
+    <div class="grid" id="prem"></div>
     <h3 class="sec">שדרוגים (לכל המכוניות)</h3>
     <div class="grid" id="ups"></div>
     <h3 class="sec">מכוניות</h3>
@@ -151,7 +188,8 @@ button:focus-visible{outline:3px solid #000;outline-offset:2px}
 <style>
 .code{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
 .code input{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid #d6d9e0;flex:1 1 200px;direction:ltr;text-align:right}
-.code button{background:var(--y);color:var(--ink)}#codeMsg{font-weight:700}
+.code button{background:var(--y);color:var(--ink)}
+.prem{background:linear-gradient(160deg,#fff8d6,#ffe9a8);border-color:#f0c400}.prem .buy{margin-top:auto;background:#1a7f37;color:#fff;border-radius:14px;min-height:44px;display:grid;place-items:center;font-weight:700;text-decoration:none}#codeMsg{font-weight:700}
 .lbB{background:#14161c!important;color:#fff!important;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 #lb .sheet{text-align:start}#lbList{display:grid;gap:6px;margin:12px 0}
 .lbRow{display:grid;grid-template-columns:2.2em 1fr auto auto;gap:10px;align-items:center;background:#f1f3f7;border-radius:12px;padding:10px 14px}
@@ -182,11 +220,21 @@ button:focus-visible{outline:3px solid #000;outline-offset:2px}
     <div class="row"><button class="go" id="mkRace">צור תחרות</button><button class="go alt" id="onClose">סגור</button></div>
   </div>
 </div>
+<style>
+.modeB{background:#ff7a00!important;color:#fff!important;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.modes button{background:#f1f3f7;color:var(--ink);border:3px solid transparent;border-radius:16px;min-height:64px;font-size:19px;font-weight:900;display:grid;gap:2px;padding:10px}
+.modes button small{font-size:13px;font-weight:500;color:var(--dim)}
+.modes button[aria-checked=true]{border-color:#14161c;background:#fff3c4}
+.lbTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.lbTabs button{background:#eceef3;color:var(--ink)}.lbTabs button.on{background:#14161c;color:#fff}
+</style>
 <div class="ov" id="lb" hidden>
   <div class="sheet">
     <h1>טבלת שיאים</h1>
     <p>מי דרס הכי הרבה אנשים בסיבוב אחד. השיא שלך נשמר אוטומטית בסוף כל סיבוב.</p>
     <div id="lbMsg" role="status"></div>
+    <div class="lbTabs"><button id="lbT1">דריסה</button><button id="lbT2">מרוץ מהירות</button></div>
     <div id="lbList"></div>
     <div class="row"><button class="go" id="lbClose">סגור</button></div>
   </div>
@@ -257,6 +305,24 @@ const CARS=[
  {id:'hover',name:'סקיי - מכונית מעופפת',lvl:20,price:80000000,kind:'hover',body:0x0d1b2a,rim:0x00e5ff,accent:0x00e5ff,L:5.2,W:2.4,H:.95,nose:.4,wing:1,max:230,mass:14,mult:140},
  {id:'tank',name:'טנק המלך',lvl:22,price:200000000,kind:'tank',body:0x4b5320,rim:0x222222,accent:0x222222,L:7,W:3.6,H:2.6,nose:.6,wing:0,max:170,mass:40,mult:250}
 ];
+CARS.push(
+ {id:'bomba',name:'בומבה',lvl:1,price:300,body:0xffbe0b,rim:0xffffff,accent:0x111111,L:4.3,W:2.0,H:1.12,nose:.52,wing:0,max:35,mass:1.2,mult:1.2},
+ {id:'strike',name:'סטרייק',lvl:2,price:1200,body:0x06d6a0,rim:0x111111,accent:0x111111,L:4.6,W:2.1,H:1.04,nose:.45,wing:1,max:48,mass:1.5,mult:2},
+ {id:'night',name:'נייט ריידר',lvl:3,price:5000,body:0x111111,rim:0xff006e,accent:0xff006e,L:4.8,W:2.15,H:1.0,nose:.4,wing:2,max:66,mass:1.9,mult:3},
+ {id:'jeep',name:'ג׳יפ מדבר',lvl:4,price:15000,kind:'truck',body:0xd4a373,rim:0x333333,accent:0x111111,L:5.4,W:2.4,H:1.85,nose:.5,wing:0,max:58,mass:4.5,mult:4.5},
+ {id:'cobra',name:'קוברה',lvl:6,price:120000,body:0x00b4d8,rim:0x111111,accent:0x111111,L:4.9,W:2.2,H:1.0,nose:.4,wing:1,max:105,mass:4.2,mult:11},
+ {id:'inferno',name:'אינפרנו',lvl:8,price:350000,body:0xff4800,rim:0x111111,accent:0x111111,L:5.0,W:2.25,H:.96,nose:.38,wing:2,max:128,mass:5,mult:17},
+ {id:'silver',name:'שריון כסוף',lvl:11,price:2000000,kind:'truck',body:0xd9d9d9,rim:0xff0054,accent:0x111111,L:6,W:2.5,H:2.0,nose:.5,wing:0,max:130,mass:9,mult:32},
+ {id:'nova',name:'נובה',lvl:13,price:5000000,body:0x7209b7,rim:0x4cc9f0,accent:0x4cc9f0,L:5.2,W:2.3,H:.94,nose:.36,wing:2,max:160,mass:9,mult:50},
+ {id:'predator',name:'פרדטור',lvl:16,price:15000000,body:0x2b2d42,rim:0x8d99ae,accent:0xef233c,L:5.9,W:2.8,H:1.25,nose:.6,wing:1,max:175,mass:13,mult:75,ram:1},
+ {id:'meteor',name:'מטאור',lvl:19,price:50000000,kind:'hover',body:0xff006e,rim:0xffbe0b,accent:0xffbe0b,L:5.1,W:2.35,H:.95,nose:.4,wing:1,max:220,mass:13,mult:120},
+ {id:'desertTank',name:'טנק מדבר',lvl:21,price:120000000,kind:'tank',body:0xc2a26a,rim:0x333333,accent:0x333333,L:7,W:3.6,H:2.6,nose:.6,wing:0,max:160,mass:34,mult:200},
+ {id:'comet',name:'קומטה',lvl:25,price:600000000,kind:'hover',body:0xf8f9fa,rim:0x7b2cbf,accent:0x7b2cbf,L:5.4,W:2.5,H:.92,nose:.38,wing:2,max:260,mass:20,mult:400},
+ {id:'titanx',name:'טיטניום X',lvl:30,price:3e9,body:0x495057,rim:0x00f5d4,accent:0x00f5d4,L:5.5,W:2.45,H:.92,nose:.35,wing:2,max:300,mass:26,mult:900},
+ {id:'sunTank',name:'טנק השמש',lvl:35,price:2e10,kind:'tank',body:0xd4af37,rim:0x222222,accent:0x222222,L:7.4,W:3.8,H:2.7,nose:.6,wing:0,max:220,mass:60,mult:2000},
+ {id:'galaxy',name:'גלקסי',lvl:40,price:1.5e11,kind:'hover',body:0x03045e,rim:0x90e0ef,accent:0x90e0ef,L:5.6,W:2.6,H:.9,nose:.36,wing:2,max:340,mass:35,mult:5000},
+ {id:'megaTank',name:'מגה טנק',lvl:50,price:5e12,kind:'tank',body:0x1b4332,rim:0x111111,accent:0x111111,L:8,W:4.2,H:2.9,nose:.6,wing:0,max:260,mass:100,mult:15000});
+CARS.sort((a,b)=>a.lvl-b.lvl||a.price-b.price);
 const UPS=[{id:'eng',name:'מנוע',desc:'יותר מהירות ויותר כוח דריסה',base:100},{id:'wt',name:'משקל',desc:'מאבד פחות מהירות בכל דריסה',base:120}];
 const upCost=(u,l)=>Math.round(u.base*Math.pow(1.25,l)/10)*10;
 let S={money:0,owned:['raptor'],sel:'raptor',lvl:1,top:1,eng:0,wt:0,used:[],best:0};
@@ -268,7 +334,9 @@ const levelTough=l=>Math.pow(1.4,Math.min(l,20)-1)*Math.pow(1.2,Math.max(0,l-20)
 const heavyFrac=l=>Math.min(.04+l*.02,.35);
 const pay=l=>Math.pow(1.3,Math.min(l,15)-1)*Math.pow(1.9,Math.max(0,l-15));
 const fmt=n=>{n=Math.floor(n);const U=[[1e18,'Qi'],[1e15,'Qa'],[1e12,'T'],[1e9,'B'],[1e6,'M']];if(n>=1e21)return n.toExponential(1).replace('+','');for(const[v,u]of U)if(n>=v){const x=n/v;return(x>=10?x.toFixed(0):x.toFixed(1))+u}return n.toLocaleString()};
-const VCAP=110;
+const VCAP=110,TRACK=2000;
+const isSpeed=()=>S.mode==='speed';
+function rStats(c){const b=stats(c),max=55*Math.log2(1+b.max/25);return{max,acc:max/3.2,mass:b.mass}}
 
 /* ---------- audio ---------- */
 let AC=null;
@@ -441,6 +509,35 @@ function sign(txt,z,gold){const t=canvasTex(256,128,(x,w,h)=>{x.fillStyle=gold?'
   const m=new THREE.Mesh(new THREE.PlaneGeometry(4,2),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide})),a=ang(z),pm=M(0x9a9da1,.5,.5);
   for(const s of[-1,1]){const[x,zz]=roadPt(z,s*13.5),g=m.clone();g.position.set(x,4,zz);g.rotation.y=Math.PI+a;signs.add(g);
     for(const q of[-1.6,1.6]){const p=box(.15,3.2,.15,pm,x+Math.cos(a)*q,1.6,zz-Math.sin(a)*q,signs)}}}
+const finG=new THREE.Group();fixedG.add(finG);finG.visible=false;
+{ const FZ=START+TRACK,ck=canvasTex(64,64,(x,w,h)=>{for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=(i+j)%2?'#111':'#fff';x.fillRect(i*8,j*8,8,8)}},1,1);
+  const ckM=new THREE.MeshStandardMaterial({map:ck,roughness:.8});
+  const strip=new THREE.Mesh(new THREE.PlaneGeometry(18,3),ckM);strip.rotation.x=-Math.PI/2;strip.position.set(0,.06,FZ);ck.repeat.set(12,2);finG.add(strip);
+  for(const sx of[-1,1])box(.6,9,.6,M(0xd62839,.5,.3),sx*12.5,4.5,FZ,finG);
+  const ban=new THREE.Mesh(new THREE.BoxGeometry(25.6,1.6,.4),ckM);ban.position.set(0,8.6,FZ);finG.add(ban);
+  const t=canvasTex(512,64,(x,w,h)=>{x.fillStyle='#d62839';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='900 44px Rubik,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('FINISH',w/2,h/2+2)},1,1);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(9,1.15),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));p.position.set(0,7.2,FZ-.3);p.rotation.y=Math.PI;finG.add(p)}
+const OBS=[];const obsG=new THREE.Group();fixedG.add(obsG);
+const coneGeo=new THREE.ConeGeometry(.32,.85,16),barGeo=new THREE.CylinderGeometry(.45,.45,1.1,18),coneM=M(0xff6b00,.55);
+const barM=new THREE.MeshStandardMaterial({map:canvasTex(64,64,(x,w,h)=>{for(let i=0;i<4;i++){x.fillStyle=i%2?'#ffffff':'#d62828';x.fillRect(0,i*16,w,16)}},1,1),roughness:.55});
+const blockM=M(0xc4c7cc,.9),stripeM=M(0xffc400,.6);
+function srand(seed){let q=(seed>>>0)||1;return()=>(q=(Math.imul(q,1664525)+1013904223)>>>0)/4294967296}
+function barrier(w){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(w,1,.8),blockM);b.position.y=.5;b.castShadow=b.receiveShadow=true;g.add(b);
+  for(let k=0;k<Math.round(w/1);k++){const s2=new THREE.Mesh(new THREE.BoxGeometry(.5,.2,.82),k%2?stripeM:M(0x111111,.6));s2.position.set(-w/2+.5+k,.82,0);g.add(s2)}return g}
+function buildObstacles(seed){obsG.clear();OBS.length=0;if(!isSpeed())return;const r=srand(seed);
+  for(let m=130;m<TRACK-70;m+=16+r()*20){const t=r(),z=START+m;
+    if(t<.35){const n=r()<.5?3:5,x0=-7+r()*14;for(let k=0;k<n;k++){const x=clamp(x0+(r()-.5)*3,-8,8),zz=z+k*1.6,mesh=new THREE.Mesh(coneGeo,coneM);mesh.position.set(x,.42,zz);mesh.castShadow=true;obsG.add(mesh);OBS.push({mesh,x,z:zz,r:.36,rz:.36,h:.85,slow:.9,y0:.42})}}
+    else if(t<.62){const x=-7+r()*14,mesh=new THREE.Mesh(barGeo,barM);mesh.position.set(x,.55,z);mesh.castShadow=true;obsG.add(mesh);OBS.push({mesh,x,z,r:.5,rz:.5,h:1.1,slow:.72,y0:.55})}
+    else if(t<.86){const w=3+r()*2,x=-8+w/2+r()*(16-w),mesh=barrier(w);mesh.position.set(x,0,z);obsG.add(mesh);OBS.push({mesh,x,z,r:w/2,rz:.42,h:1,slow:.42,y0:0})}
+    else{const w=4,mesh=barrier(w);mesh.position.set(0,0,z);obsG.add(mesh);OBS.push({mesh,x:0,z,r:w/2,rz:.42,h:1,slow:.42,y0:0,mv:{a:5.6,f:.7+r()*.7,p:r()*6}})}}}
+function stepObstacles(dt,now,c){for(const o of OBS){
+    if(o.hit){if(o.t<2.2){o.t+=dt;o.vy-=25*dt;o.mesh.position.x+=o.vx*dt;o.mesh.position.y=Math.max(o.y0,o.mesh.position.y+o.vy*dt);o.mesh.position.z+=o.vz*dt;o.mesh.rotation.x+=o.sp*dt;o.mesh.rotation.z+=o.sp*.7*dt;if(o.mesh.position.y<=o.y0){o.vy*=-.3;o.vx*=.6;o.vz*=.6;o.sp*=.6}}continue}
+    if(o.mv){o.x=Math.sin(now*o.mv.f+o.mv.p)*o.mv.a;o.mesh.position.x=o.x}
+    const wz=o.z+fixedG.position.z;
+    if(Math.abs(wz-car.z)<c.L/2+o.rz&&Math.abs(o.x-car.x)<c.W/2+o.r-.05&&car.y<o.h){
+      o.hit=true;o.t=0;o.vx=(o.x-car.x)*1.5+rnd(-2,2);o.vy=4+Math.min(car.speed,200)*.06;o.vz=Math.min(car.speed,200)*.55;o.sp=rnd(-8,8);
+      const big=o.slow<.6;car.v*=c.kind==='tank'?Math.min(1,o.slow+.35):o.slow;car.shake=big?.45:.14;beep(big?80:220,40,big?.35:.15,'sawtooth',big?.16:.09);
+      if(big){$('hint').hidden=false;$('hint').textContent='בום! נכנסת במחסום';car.offT=now;for(let i=0;i<5;i++)puff(car.x+rnd(-1,1),car.z+c.L/2,car.speed)}}}}
 function layout(){AMP=0;PH1=S.lvl*1.37;PH2=S.lvl*2.11;ribbons.forEach(layRibbon);layItems();layWires()}
 
 /* ---------- hypercars: smooth lofted body ---------- */
@@ -542,7 +639,7 @@ function setCar(id){const c=CARS.find(k=>k.id===id)||CARS[0];S.sel=c.id;car.spec
 /* ---------- people: merged, vertex-coloured bodies (suits, casual, dresses) ---------- */
 const SKIN=[0xf1cfae,0xe3b48c,0xc68c5f,0x9a6440,0x6b4428,0xf6dcc2],HAIR=[0x1b1714,0x2e2018,0x4a3020,0x7a5530,0xb08a58,0x7d7d7d];
 const SUIT=[0x141c33,0x1b2238,0x2b2b2e,0x3a3f47,0x1e2a24,0x4a4038],TIE=[0x1d2f6b,0x7a1020,0x24303e,0x5a2a6a,0x8a6a20],TEE=[0xe8e6e1,0x2f4b6e,0xb23a48,0x5b7553,0xd9a441,0x3d3d3d,0x7a8ca0],JEANS=[0x2f4566,0x23324d,0x3b3b3b,0x8a7a60,0x4a5a6a],DRESS=[0x7a1f2b,0x1f3b5a,0x2f5d50,0xc7a27a,0x111111,0x8e6a9a];
-const PG={torso:new THREE.CylinderGeometry(.22,.175,.62,14),hips:new THREE.CylinderGeometry(.175,.185,.24,14),jk:new THREE.CylinderGeometry(.19,.205,.26,14),skirt:new THREE.CylinderGeometry(.18,.33,.56,16),
+const PG={cap:new THREE.CylinderGeometry(.122,.13,.085,16),torso:new THREE.CylinderGeometry(.22,.175,.62,14),hips:new THREE.CylinderGeometry(.175,.185,.24,14),jk:new THREE.CylinderGeometry(.19,.205,.26,14),skirt:new THREE.CylinderGeometry(.18,.33,.56,16),
   sph:new THREE.SphereGeometry(1,16,12),hair:new THREE.SphereGeometry(1,16,10,0,Math.PI*2,0,Math.PI*.52),neck:new THREE.CylinderGeometry(.055,.062,.13,10),tri:new THREE.CylinderGeometry(.095,.001,.3,3),
   uLeg:new THREE.CylinderGeometry(.088,.072,.47,10),lLeg:new THREE.CylinderGeometry(.07,.052,.45,10),uArm:new THREE.CylinderGeometry(.058,.05,.31,10),fArm:new THREE.CylinderGeometry(.05,.04,.29,10)};
 function makeVariant(){
@@ -554,12 +651,17 @@ function makeVariant(){
     col(T(PG.hair,0,1.87,.012,.115,.105,.125),hc),col(T(PG.sph,-.112,1.85,0,.022,.04,.03),sk),col(T(PG.sph,.112,1.85,0,.022,.04,.03),sk),
     col(T(PG.sph,-.04,1.87,-.105,.016,.012,.01),0x1a1a1a),col(T(PG.sph,.04,1.87,-.105,.016,.012,.01),0x1a1a1a),col(T(BOX,0,1.835,-.12,.03,.05,.035),sk)];
   if(type==='suit'){b.push(col(T(PG.tri,0,1.5,-.125,1,1,.12,0,0,Math.PI),0xf4f4f2),col(T(BOX,0,1.47,-.14,.045,.26,.015),pick(TIE)),col(T(BOX,0,1.6,-.135,.07,.04,.015),pick(TIE)),col(T(PG.jk,0,.98,0,1,1,.66),top))}
+  if(Math.random()<.22)b.push(col(T(PG.cap,0,1.975,.005,1,1,1.04),pick([0xd62828,0x1d3557,0x111111,0xf4a261,0x2a9d8f,0xffffff])),col(T(BOX,0,1.945,-.125,.2,.025,.13),0x222222));
+  if(Math.random()<.2)b.push(col(T(BOX,0,1.872,-.116,.22,.045,.02),0x0b0b0b));
+  if(type!=='dress'&&Math.random()<.18)b.push(col(T(PG.sph,0,1.775,-.06,.095,.065,.075),hc));
+  if(type==='casual'&&Math.random()<.22)b.push(col(T(BOX,0,1.38,.17,.3,.4,.15),pick([0x264653,0xe76f51,0x111111,0x6d597a])));
+  if(type==='suit'&&Math.random()<.25)b.push(col(T(BOX,.32,1.0,-.05,.08,.3,.36),0x3b2a1a));
   if(type==='dress'){b.push(col(T(PG.skirt,0,.78,0,1,1,.72),top));if(Math.random()<.8)b.push(col(T(BOX,0,1.7,.09,.2,.36,.07),hc))}
   const leg=merge([col(T(PG.uLeg,0,-.235,0),bot),col(T(PG.lLeg,0,-.69,0),type==='dress'?sk:bot),col(T(BOX,0,-.93,-.05,.11,.08,.27),shoe)]);
   const arm=merge([col(T(PG.uArm,0,-.155,0),top),col(T(PG.fArm,0,-.45,0),longSl?top:sk),...(type==='suit'?[col(T(PG.fArm,0,-.585,0,1.02,.08,1.02),0xf4f4f2)]:[]),col(T(PG.sph,0,-.64,0,.04,.055,.03),sk)]);
   return{body:merge(b),leg,arm};
 }
-const VARS=Array.from({length:20},makeVariant),pedMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.78});
+const VARS=Array.from({length:40},makeVariant),pedMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.78});
 const peds=[];
 function makePed(){
   const v=pick(VARS),g=new THREE.Group(),b=new THREE.Group();b.scale.setScalar(rnd(.9,1.08));g.add(b);
@@ -574,10 +676,10 @@ const POOL=260;let PX=new Float32Array(1),PH=new Uint8Array(1);
 const zOf=i=>LINE0+i*GAP-shiftTot;
 function assignP(p,i){p.idx=i;if(i>=N){p.st='gone';p.g.visible=false;return}const z=zOf(i);p.st='stand';p.t=0;p.heavy=PH[i];p.g.visible=true;p.g.position.set(PX[i],0,z);p.g.rotation.set(0,(PX[i]*7)%.6-.3,0);
   p.b.scale.set(p.base*(p.heavy?1.45:1),p.base*(p.heavy?1.08:1),p.base*(p.heavy?1.4:1));p.legs.forEach(l=>l.rotation.set(0,0,0));p.shs.forEach((s,j)=>s.rotation.set(0,0,j?.08:-.08))}
-function setupLine(){N=levelN(S.lvl);ensurePeds(POOL);PX=new Float32Array(N);PH=new Uint8Array(N);const hf=heavyFrac(S.lvl);for(let i=0;i<N;i++){PX[i]=rnd(-.25,.25);PH[i]=Math.random()<hf?1:0}
+function setupLine(){N=isSpeed()?0:levelN(S.lvl);ensurePeds(POOL);PX=new Float32Array(N);PH=new Uint8Array(N);const hf=heavyFrac(S.lvl);for(let i=0;i<N;i++){PX[i]=rnd(-.25,.25);PH[i]=Math.random()<hf?1:0}
   peds.forEach((p,i)=>assignP(p,i));buildSigns()}
 function slotOf(i){const p=peds[i%POOL];if(p.idx!==i)assignP(p,i);return p}
-function buildSigns(){signs.clear();const step=N<=100?10:N<=300?25:N<=2000?50:N<=10000?250:1000;for(let k=step;k<=N;k+=step){const z=zOf(k-1);if(z>-260&&z<Z1-60)sign(String(k),z,k===N)}}
+function buildSigns(){signs.clear();if(isSpeed()){for(let m=250;m<=TRACK;m+=250){const z=START+m-shiftTot;if(z>-260&&z<Z1-60)sign(m===TRACK?'סיום':m+'m',z,m===TRACK)}return}const step=N<=100?10:N<=300?25:N<=2000?50:N<=10000?250:1000;for(let k=step;k<=N;k+=step){const z=zOf(k-1);if(z>-260&&z<Z1-60)sign(String(k),z,k===N)}}
 function doShift(){const d=PER;shiftTot+=d;car.z-=d;camPos.z-=d;fixedG.position.z-=d;for(const p of peds)p.g.position.z-=d;for(const q of smoke)q.sp.position.z-=d;for(const q of parts)q.m.position.z-=d;for(const q of pops)q.p.z-=d;
   skids.count=0;skidN=0;lastW[0]=lastW[1]=null;buildSigns()}
 
@@ -611,11 +713,14 @@ function money(){$('money').textContent=$('money2').textContent=fmt(S.money);$('
 function reset(){
   shiftTot=0;fixedG.position.z=0;layout();
   car.x=0;car.z=START;car.speed=0;car.v=0;car.yaw=0;car.y=0;car.vy=0;car.pitch=0;car.air=false;car.onRamp=false;car.pitch=0;car.flip=0;car.y=0;car.vy=0;car.air=false;car.onRamp=false;driftPts=0;skidN=0;skids.count=0;$('drift').hidden=true;popAcc=0;car.steer=0;hits=0;next=0;earned=0;endT=0;
-  setupLine();
-  $('hits').textContent=0;$('ofN').textContent='נדרסו מתוך '+N;$('progI').style.width='0%';$('hint').hidden=false;$('hint').textContent='החזק גז (W או ↑) ותאיץ לכיוון הטור';
+  car.fin=false;tStart=null;finT=0;finG.visible=isSpeed();setupLine();modeUI();buildObstacles(race&&race.mode==='speed'?[...race.id].reduce((h,ch)=>(Math.imul(h,31)+ch.charCodeAt(0))>>>0,7):(Math.random()*4e9)>>>0);
+  $('progI').style.width='0%';$('hint').hidden=false;
+  if(isSpeed()){$('hits').textContent='0.00';$('ofN').textContent='שניות · 0 / '+TRACK+' מ׳';$('hint').textContent='החזק גז (W או ↑) עד קו הסיום!'}
+  else{$('hits').textContent=0;$('ofN').textContent='נדרסו מתוך '+N;$('hint').textContent='החזק גז (W או ↑) ותאיץ לכיוון הטור'}
   money();phase='run';
 }
-let popAcc=0,lastPop=0,lastBeep=0;
+let popAcc=0,lastPop=0,lastBeep=0,tStart=null,finT=0;
+function modeUI(){const sp=isSpeed();$('modeBtn').textContent='מצב: '+(sp?'מרוץ מהירות':'דריסה');$('mRun').setAttribute('aria-checked',String(!sp));$('mSpd').setAttribute('aria-checked',String(sp));const mk=$('mkRace');if(mk)mk.textContent='צור תחרות: '+(sp?'מרוץ מהירות':'דריסה')}
 function hit(p,now){
   const s=stats(car.spec),c=car.spec,vis=Math.min(car.v,VCAP),w=p.heavy?3:1;
   p.st='fly';p.t=0;p.g.visible=true;const sd=Math.sign(p.g.position.x-car.x)||(Math.random()<.5?-1:1);
@@ -627,7 +732,15 @@ function hit(p,now){
   if(now-lastBeep>.05){lastBeep=now;const hb=$('hits');hb.style.transform='scale(1.2)';setTimeout(()=>hb.style.transform='',90);beep(p.heavy?140:260-Math.min(hits%200,120),60,.16,'square',.09)}
   car.shake=p.heavy?.25:.12;
 }
-function finish(){
+function finishSpeed(){
+  phase='end';const c=car.spec,t=finT||((performance.now()/1000)-(tStart||0)),inRace=race&&race.state==='run';
+  const r=Math.round(300*c.mult*pay(S.lvl)*clamp(40/t,.5,8));S.money+=r;earned+=r;
+  const rec=!S.bestT||t<S.bestT;if(rec)S.bestT=t;save();money();submitTime(t);
+  if(inRace){raceFinish();return}
+  $('resTitle').textContent=rec?'שיא חדש!':'סיימת!';$('resN').textContent=t.toFixed(2)+' שנ׳';
+  $('resTxt').textContent=`הרווחת $${fmt(earned)}. השיא שלך: ${S.bestT.toFixed(2)} שניות. מנוע חזק יותר ומכונית מהירה יותר = זמן טוב יותר.`;
+  $('nextLvl').hidden=true;$('result').hidden=false;beep(400,rec?1400:800,.45,'triangle',.12)}
+function finish(){if(isSpeed())return finishSpeed();
   phase='end';const all=hits>=N;let bonus=0;const inRace=race&&race.state==='run';
   if(all){bonus=Math.round(1000*car.spec.mult*pay(S.lvl));S.money+=bonus;earned+=bonus;if(!inRace)S.top=Math.max(S.top,S.lvl+1)}
   if(inRace){if(hits>S.best)S.best=hits;submitScore(hits);raceFinish();money();return}
@@ -639,10 +752,31 @@ function finish(){
   $('nextLvl').hidden=!all;$('result').hidden=false;beep(400,all?1400:700,.45,'triangle',.12);
 }
 
+/* ---------- PREMIUM SHOP: payment settings ----------
+   links: paste a payment link (e.g. a Stripe Payment Link) for each product.
+   codes: the codes a buyer receives after paying -> which product they unlock.
+          Example:  'GOLD-7F3K': 'money_l'
+   Each code works once per device. */
+const PAY={
+  links:{money_s:'',money_m:'',money_l:''},
+  codes:{}
+};
+const PREMIUM=[{id:'money_s',name:'שק כסף',price:'₪5',k:200},{id:'money_m',name:'ארגז כסף',price:'₪15',k:1000},{id:'money_l',name:'כספת ענקית',price:'₪30',k:3000}];
+const packAmount=p=>Math.round(p.k*1000*pay(S.lvl)*Math.max(1,car.spec?car.spec.mult:1));
+function renderPremium(){const g=$('prem');if(!g)return;g.innerHTML='';for(const p of PREMIUM){const d=document.createElement('div');d.className='card prem';
+  const h=document.createElement('h4');h.textContent=p.name;const a=document.createElement('div');a.className='mult';a.textContent='+$'+fmt(packAmount(p));
+  const url=PAY.links[p.id],ok=url&&/^https:\/\//.test(url);const b=document.createElement(ok?'a':'button');b.textContent='קנה ב-'+p.price;b.className='buy';if(ok){b.href=url;b.target='_blank';b.rel='noopener'}b.onclick=()=>buyPremium(p);d.append(h,a,b);g.appendChild(d)}}
+function buyPremium(p){const url=PAY.links[p.id];const m=$('codeMsg');
+  if(!url||!/^https:\/\//.test(url)){m.textContent='התשלום עוד לא מחובר. בעל המשחק צריך להוסיף קישור תשלום.';m.style.color='#d62839';return}
+  m.textContent='אחרי התשלום תקבל קוד. כתוב אותו כאן ולחץ "הפעל קוד".';m.style.color='#1d4ed8'}
+function grantPremium(id){const p=PREMIUM.find(q=>q.id===id);if(!p)return null;const a=packAmount(p);S.money+=a;return 'קיבלת $'+fmt(a)+'! תודה על הקנייה'}
+
 /* ---------- codes ---------- */
 const CODES={MILLION500:{money:5e8,msg:'קיבלת $500M!'},TANKKING:{car:'tank',msg:'קיבלת את טנק המלך, המכונית הכי טובה!'},SKYCAR:{car:'hover',msg:'קיבלת את סקיי, המכונית המעופפת!'}};
 function useCode(){const v=$('codeIn').value.trim().toUpperCase().replace(/\s+/g,''),c=CODES[v],m=$('codeMsg');
-  if(!c){m.textContent='קוד לא נכון';m.style.color='#d62839';return}
+  if(!c){const pc=Object.keys(PAY.codes).find(k=>k.toUpperCase().replace(/\s+/g,'')===v);
+    if(pc){if(S.used.includes('P:'+pc)){m.textContent='כבר השתמשת בקוד הזה';m.style.color='#d62839';return}const msg=grantPremium(PAY.codes[pc]);if(msg){S.used.push('P:'+pc);m.textContent=msg;m.style.color='#1a7f37';$('codeIn').value='';save();money();renderShop();beep(500,1600,.35,'triangle',.12);return}}
+    m.textContent='קוד לא נכון';m.style.color='#d62839';return}
   if(S.used.includes(v)){m.textContent='כבר השתמשת בקוד הזה';m.style.color='#d62839';return}
   S.used.push(v);if(c.money)S.money+=c.money;if(c.car){if(!S.owned.includes(c.car))S.owned.push(c.car);setCar(c.car)}
   m.textContent=c.msg;m.style.color='#1a7f37';$('codeIn').value='';save();money();renderShop();beep(500,1600,.35,'triangle',.12)}
@@ -653,16 +787,19 @@ let DB=null,USER=null,myId=null,lbRows=[],myBestOnline=0,lbLoaded=false;
 function renderLB(){const el=$('lbList');
   if(!DB){el.innerHTML='<p class="lbNote">טבלת השיאים לא מחוברת. בעל האתר צריך להגדיר את Firebase בקובץ config.js.</p>';return}
   if(!lbLoaded){el.innerHTML='<p class="lbNote">טוען שיאים…</p>';return}
-  if(!lbRows.length){el.innerHTML='<p class="lbNote">עוד אין שיאים. תהיה הראשון!</p>';return}
-  el.innerHTML='';const ids=lbRows.map(r=>r.id);
-  lbRows.forEach((r,i)=>{const d=document.createElement('div');d.className='lbRow'+(r.id===myId?' me':'');
+  const rows=lbTab==='speed'?timeRows:lbRows;
+  if(!rows.length){el.innerHTML='<p class="lbNote">עוד אין שיאים. תהיה הראשון!</p>';return}
+  el.innerHTML='';const ids=rows.map(r=>r.id);
+  rows.forEach((r,i)=>{const d=document.createElement('div');d.className='lbRow'+(r.id===myId?' me':'');
     const a=document.createElement('b');a.textContent=(i+1)+'.';const n=document.createElement('span');n.className='lbName';n.textContent=r.id===myId?'אתה':'שחקן';n.dataset.uid=r.id;
-    const v=document.createElement('span');v.className='lbVal';v.textContent=String(Number(r.best)||0);const l=document.createElement('small');l.textContent='שלב '+(Number(r.lvl)||1);
+    const v=document.createElement('span');v.className='lbVal';v.textContent=lbTab==='speed'?((Number(r.tm)||0)/1000).toFixed(2)+' שנ׳':String(Number(r.best)||0);const l=document.createElement('small');l.textContent=lbTab==='speed'?((CARS.find(k=>k.id===r.car)||{}).name||''):'שלב '+(Number(r.lvl)||1);
     d.append(a,n,l,v);el.appendChild(d)});
   if(USER&&USER.profiles)USER.profiles(ids).then(ps=>{for(const n of el.querySelectorAll('.lbName')){const p=ps&&ps[n.dataset.uid];const nm=(p&&p.name)||'';if(nm)n.textContent=n.dataset.uid===myId?nm+' (אתה)':nm}}).catch(()=>{})}
 async function initLB(){try{DB=await window.claude.use('db');USER=await window.claude.use('user');if(USER)myId=await USER.id()}catch(e){DB=null}
   if(!DB){renderLB();return}
   const tm=setTimeout(()=>{if(!lbLoaded){$('lbList').innerHTML='<p class="lbNote">לא מצליח להגיע לטבלה כרגע.</p>'}},10000);
+  DB.collection('times').orderBy('tm','asc').limit(15).onSnapshot(snap=>{timeRows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>Number(r.tm)>0);const me=timeRows.find(r=>r.id===myId);if(me)myBestTime=myBestTime?Math.min(myBestTime,Number(me.tm)):Number(me.tm);if(lbTab==='speed')renderLB()},()=>{});
+  if(myId)DB.doc('times/'+myId).get().then(d=>{if(d.exists){const v=Number(d.data().tm)||0;if(v)myBestTime=myBestTime?Math.min(myBestTime,v):v}}).catch(()=>{});
   DB.collection('scores').orderBy('best','desc').limit(15).onSnapshot(snap=>{lbRows=snap.docs.map(d=>({id:d.id,...d.data()}));if(!snap.metadata.fromCache){lbLoaded=true;clearTimeout(tm)}else lbLoaded=true;
       const me=lbRows.find(r=>r.id===myId);if(me)myBestOnline=Math.max(myBestOnline,Number(me.best)||0);renderLB()},
     ()=>{clearTimeout(tm);lbLoaded=true;renderLB()});
@@ -673,7 +810,13 @@ async function submitScore(n){if(!DB||!myId||n<=myBestOnline||lbWriting)return;l
   try{await DB.doc('scores/'+myId).set({best:n,lvl:S.lvl,car:car.spec.id,t:Date.now()});myBestOnline=n;$('lbMsg').textContent='השיא שלך נשמר בטבלה!'}
   catch(e){$('lbMsg').textContent='לא הצלחתי לשמור את השיא. נסה שוב מאוחר יותר.'}
   lbWriting=false}
-function openLB(){$('lb').hidden=false;renderLB()}
+let timeRows=[],myBestTime=0,tmWriting=false,lbTab='run';
+async function submitTime(t){if(!DB||!myId||tmWriting)return;const ms=Math.round(t*1000);if(myBestTime&&ms>=myBestTime)return;tmWriting=true;
+  try{await DB.doc('times/'+myId).set({tm:ms,car:car.spec.id,t:Date.now()});myBestTime=ms;$('lbMsg').textContent='הזמן שלך נשמר בטבלה!'}catch(e){}
+  tmWriting=false}
+function lbTabUI(){$('lbT1').classList.toggle('on',lbTab==='run');$('lbT2').classList.toggle('on',lbTab==='speed')}
+$('lbT1').onclick=()=>{lbTab='run';lbTabUI();renderLB()};$('lbT2').onclick=()=>{lbTab='speed';lbTabUI();renderLB()};
+function openLB(){lbTab=isSpeed()?'speed':'run';lbTabUI();$('lb').hidden=false;renderLB()}
 $('lbBtn').onclick=openLB;$('lbBtn2').onclick=openLB;$('lbBtn3').onclick=openLB;$('lbClose').onclick=()=>{$('lb').hidden=true};
 (function wt(n){if(window.claude&&window.claude.use)initLB();else if(n>0)setTimeout(()=>wt(n-1),250);else renderLB()})(40);
 
@@ -699,23 +842,27 @@ function renderOnline(){
   const I=$('onInv');I.innerHTML='';
   if(!race){const now=Date.now(),seen=new Set();
     for(const p of os){const pr=p.presence||{};if(pr.st!=='wait'||!pr.rid||seen.has(pr.rid)||Number(pr.rat)<now+1000)continue;seen.add(pr.rid);
-      const box=el('div','inv');box.append(el('span',null,`${nameOf(p)} מזמין לתחרות (שלב ${Number(pr.rlvl)||1})`));const bt=el('button',null,'הצטרף');
-      bt.onclick=()=>joinRace(String(pr.rid),Number(pr.rat),Number(pr.rlvl)||1);box.appendChild(bt);I.appendChild(box)}}
+      const box=el('div','inv');box.append(el('span',null,`${nameOf(p)} מזמין ל${pr.rmode==='speed'?'מרוץ מהירות':'תחרות דריסה'} (שלב ${Number(pr.rlvl)||1})`));const bt=el('button',null,'הצטרף');
+      bt.onclick=()=>joinRace(String(pr.rid),Number(pr.rat),Number(pr.rlvl)||1,pr.rmode);box.appendChild(bt);I.appendChild(box)}}
   renderRaceRes();resolveNames()}
 function racers(){return race?viewers().filter(p=>(p.presence||{}).rid===race.id):[]}
-function standings(){const rs=racers().map(p=>({p,h:Number((p.presence||{}).hits)||0,done:(p.presence||{}).st==='done'}));rs.sort((a,b)=>b.h-a.h);return rs}
-function renderRaceBox(){const b=$('raceBox');if(!race||race.state==='wait'){b.hidden=true;return}b.hidden=false;b.innerHTML='';b.appendChild(el('h4',null,'תחרות חיה'));
-  for(const r of standings()){const d=el('div',r.p.sameTab?'me':null);d.append(el('span',null,nameOf(r.p)+(r.done?' ✓':'')),el('b',null,String(r.h)));b.appendChild(d)}}
+function standings(){const sp=race&&race.mode==='speed';const rs=racers().map(p=>{const pr=p.presence||{};return{p,h:Number(pr.hits)||0,d:Number(pr.d)||0,tm:Number(pr.tm)||0,done:pr.st==='done'}});
+  if(sp)rs.sort((a,b)=>(a.done&&a.tm?0:1)-(b.done&&b.tm?0:1)||(a.done&&b.done?a.tm-b.tm:b.d-a.d));else rs.sort((a,b)=>b.h-a.h);return rs}
+const rv=r=>race&&race.mode==='speed'?(r.done&&r.tm?(r.tm/1000).toFixed(2)+' שנ׳':Math.round(r.d)+' מ׳'):String(r.h);
+function renderRaceBox(){const b=$('raceBox');if(!race||race.state==='wait'){b.hidden=true;return}b.hidden=false;b.innerHTML='';b.appendChild(el('h4',null,race.mode==='speed'?'מרוץ חי':'תחרות חיה'));
+  for(const r of standings()){const d=el('div',r.p.sameTab?'me':null);d.append(el('span',null,nameOf(r.p)+(r.done?' ✓':'')),el('b',null,rv(r)));b.appendChild(d)}}
 function renderRaceRes(){const R=$('raceRes');R.innerHTML='';if(!race||race.state!=='done')return;
   const st=standings(),all=st.every(r=>r.done)||Date.now()-raceT0>120000;
   R.appendChild(el('h3',null,all?`המנצח: ${st.length?nameOf(st[0].p):''}`:'מחכים שכולם יסיימו…'));
-  st.forEach((r,i)=>{const d=el('div','pl'+(r.p.sameTab?' me':''));d.append(el('span',null,(i+1)+'. '+nameOf(r.p)),el('b',null,r.h+(r.done?'':' …')));R.appendChild(d)});
+  st.forEach((r,i)=>{const d=el('div','pl'+(r.p.sameTab?' me':''));d.append(el('span',null,(i+1)+'. '+nameOf(r.p)),el('b',null,rv(r)+(r.done?'':' …')));R.appendChild(d)});
   const bt=el('button','go','חזרה ללובי');bt.onclick=()=>{race=null;setPres({st:'lobby',rid:null,rat:null,rlvl:null,hits:0});$('raceBox').hidden=true;renderOnline();if(phase==='end')reset()};R.appendChild(bt)}
-function mkRace(){if(!ROOM||race)return;race={id:'r'+Math.random().toString(36).slice(2,10),at:Date.now()+12000,lvl:S.lvl,state:'wait'};setPres({st:'wait',rid:race.id,rat:race.at,rlvl:race.lvl,hits:0});renderOnline()}
-function joinRace(id,at,lvl){race={id,at,lvl,state:'wait'};setPres({st:'wait',rid:id,rat:at,rlvl:lvl,hits:0});renderOnline()}
-function startRace(){race.state='run';raceT0=Date.now();prevLvl=S.lvl;S.lvl=race.lvl;for(const id of['on','shop','result','lb','start'])$(id).hidden=true;reset();setPres({st:'run',hits:0});$('cd').hidden=true;renderRaceBox()}
+function mkRace(){if(!ROOM||race)return;race={id:'r'+Math.random().toString(36).slice(2,10),at:Date.now()+12000,lvl:S.lvl,mode:S.mode||'run',state:'wait'};setPres({st:'wait',rid:race.id,rat:race.at,rlvl:race.lvl,rmode:race.mode,hits:0,d:0,tm:null});renderOnline()}
+function joinRace(id,at,lvl,mode){race={id,at,lvl,mode:mode==='speed'?'speed':'run',state:'wait'};setPres({st:'wait',rid:id,rat:at,rlvl:lvl,rmode:race.mode,hits:0,d:0,tm:null});renderOnline()}
+let prevMode='run';
+function startRace(){race.state='run';raceT0=Date.now();prevLvl=S.lvl;S.lvl=race.lvl;prevMode=S.mode||'run';S.mode=race.mode;for(const id of['on','shop','result','lb','start'])$(id).hidden=true;reset();if(race.mode==='speed'){tStart=performance.now()/1000}setPres({st:'run',hits:0,d:0,tm:null,car:S.sel});$('cd').hidden=true;renderRaceBox()}
 function raceHit(){if(!race||race.state!=='run')return;const t=performance.now();if(t-lastHitSend>250){lastHitSend=t;setPres({hits})}}
-function raceFinish(){if(!race||race.state!=='run')return false;race.state='done';setPres({st:'done',hits});S.lvl=prevLvl;save();$('on').hidden=false;renderOnline();renderRaceBox();return true}
+let lastProg=0;function raceProg(d){if(!race||race.state!=='run'||race.mode!=='speed')return;const t=performance.now();if(t-lastProg>150){lastProg=t;setPres({d:Math.round(d),x:Math.round(car.x*10)/10})}}
+function raceFinish(){if(!race||race.state!=='run')return false;race.state='done';setPres(race.mode==='speed'?{st:'done',d:TRACK,tm:Math.round(finT*1000)}:{st:'done',hits});S.lvl=prevLvl;S.mode=prevMode;save();$('on').hidden=false;renderOnline();renderRaceBox();return true}
 setInterval(()=>{if(!race)return;if(race.state==='wait'){const s=Math.ceil((race.at-Date.now())/1000);const c=$('cd');c.hidden=false;c.textContent=s>0?`התחרות מתחילה בעוד ${s}`:'יאללה!';if(s<=0)startRace()}
   else{renderRaceBox();if(race.state==='done'&&!$('on').hidden)renderRaceRes()}},250);
 async function initRoom(){try{ROOM=await window.claude.use('room')}catch(e){ROOM=null}
@@ -724,6 +871,19 @@ async function initRoom(){try{ROOM=await window.claude.use('room')}catch(e){ROOM
   setPres({st:'lobby',car:S.sel});renderOnline()}
 $('onBtn').onclick=()=>{$('on').hidden=false;renderOnline()};$('onClose').onclick=()=>{$('on').hidden=true;if(phase==='end'&&$('result').hidden&&$('shop').hidden)reset()};$('mkRace').onclick=mkRace;
 (function wt2(n){if(window.claude&&window.claude.use)initRoom();else if(n>0)setTimeout(()=>wt2(n-1),250);else renderOnline()})(40);
+
+/* ---------- game launcher ---------- */
+let launchOn=true;
+function pick1(){launchOn=false;$('launch').hidden=true;audio()}
+$('pick1').onclick=pick1;$('pick2').addEventListener('click',()=>{});
+$('backL').onclick=()=>{launchOn=true;$('launch').hidden=false};
+addEventListener('keydown',e=>{if(!launchOn||$('launch').hidden)return;if(e.key==='1'){e.preventDefault();pick1()}else if(e.key==='2'){e.preventDefault();$('pick2').click()}else if(e.key==='3'){e.preventDefault();$('pick3').click()}},true);
+
+/* ---------- mode switch ---------- */
+function setMode(m){if(race&&race.state!=='done'&&race.state!==undefined&&race.state!=='wait')return;S.mode=m;save();modeUI();if(phase!=='menu'){$('result').hidden=true;reset()}}
+$('mRun').onclick=()=>setMode('run');$('mSpd').onclick=()=>setMode('speed');
+$('modeBtn').onclick=()=>{if(phase==='menu')return;setMode(isSpeed()?'run':'speed')};
+modeUI();
 
 /* ---------- input ---------- */
 const K={};const KM={KeyW:'up',ArrowUp:'up',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'drift',ShiftLeft:'drift'};
@@ -746,7 +906,7 @@ function carPic(c){const b=hex(c.body),r=hex(c.rim),a=hex(c.accent);
   <path d="M206 54 L222 55" stroke="#fff" stroke-width="3"/>${c.wing?`<path d="M14 ${c.wing===2?36:46} L46 ${c.wing===2?36:46}" stroke="${c.wing===2?a:b}" stroke-width="5"/><path d="M30 ${c.wing===2?38:48} L32 56" stroke="#111" stroke-width="3"/>`:''}
   ${[62,180].map(x=>`<circle cx="${x}" cy="70" r="15" fill="#141414"/><circle cx="${x}" cy="70" r="10.5" fill="${r}"/><circle cx="${x}" cy="70" r="3" fill="#111"/>${[0,36,72,108,144].map(d=>`<line x1="${x}" y1="60" x2="${x}" y2="80" stroke="#111" stroke-width="1.5" transform="rotate(${d} ${x} 70)"/>`).join('')}`).join('')}</svg>`}
 function renderShop(){
-  const cap=upCap();
+  renderPremium();const cap=upCap();
   $('ups').innerHTML=UPS.map(u=>{const l=S[u.id],cost=upCost(u,l),pct=Math.min(100,l/cap*100);
     return `<div class="card"><h4>${u.name} · רמה ${l} / ${cap}</h4><div style="color:var(--dim);font-size:14px">${u.desc}</div>
       <div class="st" style="grid-template-columns:1fr"><span><i style="width:${pct}%;background:var(--red)"></i></span></div>
@@ -775,11 +935,17 @@ $('goBtn').onclick=()=>{audio();$('start').hidden=true;reset()};
 /* ---------- loop ---------- */
 const clock=new THREE.Clock(),camPos=new THREE.Vector3(0,5,START-12),look=new THREE.Vector3(),tmp=new THREE.Vector3();
 function update(dt,now){
-  const c=car.spec,s=stats(c),front=car.z+c.L/2+(c.ram?.35:0),onRunway=front+shiftTot<LINE0-.6;
+  const spd=isSpeed(),c=car.spec,s=spd?rStats(c):stats(c),front=car.z+c.L/2+(c.ram?.35:0),onRunway=spd?!car.fin:front+shiftTot<LINE0-.6;
+  if(spd&&K.up&&tStart==null&&!car.fin)tStart=now;
   if(K.up&&onRunway){car.v=Math.min(s.max,car.v+s.acc*dt);$('hint').hidden=true}
-  if(!onRunway&&K.up&&hits===0&&car.v>0){$('hint').hidden=false;$('hint').textContent='מכאן רק המהירות קובעת!'}
-  if(!onRunway)car.v=Math.max(0,next>=N?Math.min(car.v,VCAP)-12*dt:car.v-1.2*dt);else if(!K.up)car.v=Math.max(0,car.v-4*dt);
-  car.speed=Math.min(car.v,VCAP);
+  if(!spd&&!onRunway&&K.up&&hits===0&&car.v>0){$('hint').hidden=false;$('hint').textContent='מכאן רק המהירות קובעת!'}
+  if(spd&&!onRunway)car.v=Math.max(0,car.v-Math.max(30,car.v*.9)*dt);
+  else if(!onRunway)car.v=Math.max(0,next>=N?Math.min(car.v,VCAP)-12*dt:car.v-1.2*dt);else if(!K.up)car.v=Math.max(0,car.v-4*dt);
+  car.speed=spd?car.v:Math.min(car.v,VCAP);
+  if(spd)stepObstacles(dt,now,c);
+  if(spd){const dist=car.z+shiftTot-START;
+    if(!car.fin){const tt=tStart==null?0:now-tStart;$('hits').textContent=tt.toFixed(2);$('ofN').textContent='שניות · '+Math.max(0,Math.min(TRACK,Math.round(dist)))+' / '+TRACK+' מ׳';$('progI').style.width=clamp(dist/TRACK,0,1)*100+'%';raceProg(dist);
+      if(dist>=TRACK){car.fin=true;finT=now-(tStart??now);$('hits').textContent=finT.toFixed(2);$('progI').style.width='100%';beep(500,1500,.4,'triangle',.12);setTimeout(()=>beep(800,1800,.3,'triangle',.1),160)}}}
   const st=(K.left?1:0)-(K.right?1:0),dr=K.drift&&car.speed>8&&!car.air,sp=car.speed;
   const tgt=car.air?car.yaw:dr?st*.95:st*.3*clamp(sp/20,0,1),rate=dr?2.6:(st||car.drifting?3.2:5);
   car.yaw+=(tgt-car.yaw)*Math.min(1,dt*rate);
@@ -827,15 +993,22 @@ function update(dt,now){
   $('kmh').textContent=fmt(car.v*3);
   if(!onRunway&&car.v<=.05&&!car.air){if(!endT){endT=now;if(driftPts>0)payDrift();if(popAcc){money();pop(car.mesh.position,'+$'+fmt(popAcc));popAcc=0}}if(now-endT>.9){endT=0;finish()}}else endT=0;
 }
+const ghosts=new Map();
+function ghostMesh(id){const c=CARS.find(k=>k.id===id)||CARS[0],g=buildCar(c).g;g.traverse(o=>{if(o.isMesh){o.castShadow=false;const ms=Array.isArray(o.material)?o.material:[o.material];const cl=ms.map(m=>{const n=m.clone();n.transparent=true;n.opacity=.42;n.depthWrite=false;return n});o.material=Array.isArray(o.material)?cl:cl[0]}});scene.add(g);return g}
+function updGhosts(){const want=new Set();
+  if(race&&race.mode==='speed'&&race.state!=='wait'&&isSpeed())for(const p of racers()){if(p.sameTab)continue;const pr=p.presence||{};const key=p.peer;want.add(key);
+    let G=ghosts.get(key);const cid=String(pr.car||'raptor');if(!G||G.cid!==cid){if(G)scene.remove(G.g);G={g:ghostMesh(cid),cid,z:null};ghosts.set(key,G)}
+    const tz=START+(Number(pr.d)||0)-shiftTot,tx=Number(pr.x)||0;G.z=G.z==null?tz:G.z+(tz-G.z)*.2;G.g.position.set(tx,0,G.z)}
+  for(const[k,G]of ghosts)if(!want.has(k)){scene.remove(G.g);ghosts.delete(k)}}
 function frame(){
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame);updGhosts();
   const dt=Math.min(clock.getDelta(),.05),now=performance.now()/1000;
   if(phase==='run'&&$('shop').hidden)update(dt,now);else if(squeal)squeal.gain.setTargetAtTime(0,AC.currentTime,.05);
   stepSmoke(dt);
   for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.t+=dt;q.v.y-=25*dt;q.m.position.addScaledVector(q.v,dt);q.m.rotation.x+=dt*8;q.m.scale.setScalar(Math.max(.01,1-q.t/.8));if(q.t>.8){scene.remove(q.m);parts.splice(i,1)}}
   const c=car.spec,idle=phase!=='run'||(car.v<.01&&car.z<=START+.01);
   if(idle){const a=now*.35;tmp.set(car.x+Math.sin(a)*(c.L*1.35),1.5+c.H*.4,car.z+Math.cos(a)*(c.L*1.35))}else {const hd=ang(car.z+8)*.65+car.yaw*.35,ds=6.5+c.L*.8;tmp.set(car.x-Math.sin(hd)*ds-Math.sin(car.yaw)*(car.drifting?2.5:0),2.6+c.H+car.y*.7,car.z-Math.cos(hd)*ds)}
-  camPos.lerp(tmp,1-Math.exp(-(idle?3:6)*dt));cam.position.copy(camPos);
+  if(!idle)camPos.z+=Math.cos(car.yaw)*car.speed*dt;camPos.lerp(tmp,1-Math.exp(-(idle?3:6)*dt));cam.position.copy(camPos);
   if(car.shake>0){car.shake-=dt;cam.position.x+=rnd(-.25,.25);cam.position.y+=rnd(-.2,.2)}
   if(idle)look.set(car.x,.6,car.z);else{const hd=ang(car.z+12);look.set(car.x+Math.sin(hd)*9,1.4+car.y*.8,car.z+Math.cos(hd)*9)}cam.lookAt(look);
   cam.fov=58+clamp(car.speed/100,0,1)*22;cam.updateProjectionMatrix();

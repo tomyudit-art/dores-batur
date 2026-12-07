@@ -1,8 +1,8 @@
 // Service worker: lets the game install as an app and open without internet.
 // Online features (leaderboard, races) still need a connection.
-const CACHE = "dores-batur-v1";
+const CACHE = "dores-batur-v7";
 const CORE = [
-  "./", "./index.html", "./config.js", "./online-firebase.js", "./manifest.json",
+  "./", "./index.html", "./config.js", "./online-firebase.js", "./manifest.json", "./nino.html",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
 ];

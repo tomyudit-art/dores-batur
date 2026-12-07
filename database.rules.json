@@ -2,7 +2,9 @@
   "rules": {
     "scores": {
       ".read": true,
-      ".indexOn": ["best"],
+      ".indexOn": [
+        "best"
+      ],
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
         ".validate": "newData.hasChildren(['best']) && newData.child('best').isNumber()"
@@ -19,6 +21,16 @@
       ".read": true,
       "$tab": {
         ".write": "auth != null && (newData.val() === null ? data.child('by').val() === auth.uid : newData.child('by').val() === auth.uid)"
+      }
+    },
+    "times": {
+      ".read": true,
+      ".indexOn": [
+        "tm"
+      ],
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['tm']) && newData.child('tm').isNumber() && newData.child('tm').val() > 500"
       }
     }
   }

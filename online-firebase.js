@@ -60,24 +60,24 @@
       get: async () => { const v = (await rtdb.ref(path).get()).val(); return { id: path.split("/").pop(), exists: v != null, data: () => v || undefined }; },
       set: (obj) => rtdb.ref(path).set(obj),
     });
-    const query = (path, field, lim) => ({
-      orderBy: (f) => query(path, f, lim),
-      limit: (n) => query(path, field, n),
+    const query = (path, field, lim, dir) => ({
+      orderBy: (f, d) => query(path, f, lim, d || "asc"),
+      limit: (n) => query(path, field, n, dir),
       onSnapshot: (next, err) => {
         let q = rtdb.ref(path);
         if (field) q = q.orderByChild(field);
-        if (lim) q = q.limitToLast(lim);
+        if (lim) q = dir === "desc" ? q.limitToLast(lim) : q.limitToFirst(lim);
         const cb = (snap) => {
           const docs = [];
           snap.forEach((c) => { const v = c.val(); docs.push({ id: c.key, exists: true, data: () => v }); });
-          docs.reverse();
+          if (dir === "desc") docs.reverse();
           next({ docs, size: docs.length, empty: !docs.length, metadata: { fromCache: false, hasPendingWrites: false } });
         };
         q.on("value", cb, (e) => err && err({ code: "unavailable", message: String(e) }));
         return () => q.off("value", cb);
       },
     });
-    return { doc: docRef, collection: (path) => Object.assign(query(path, null, 0), { doc: (id) => docRef(path + "/" + id) }) };
+    return { doc: docRef, collection: (path) => Object.assign(query(path, null, 0, "asc"), { doc: (id) => docRef(path + "/" + id) }) };
   }
 
   // ---- user: id + nicknames ----
